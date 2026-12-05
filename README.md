@@ -2,13 +2,13 @@
 
 ## Group Members
 
-- Member 1
+- Cheng Kai
 - Member 2
 - Member 3
 
 ## Setup
 
-### MacOS/Linux
+### macOS/Linux
 
 ```bash
 python -m venv venv
