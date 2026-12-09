@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /Users/vidar/Documents/Coding/Skolan/SoftwareTesting/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/vidar/Documents/Coding/Skolan/SoftwareTesting/labs/lab2/ST-Assignment-2
+plugins: platformdirs-4.14.8, cov-7.1.0, xdist-3.8.0, mock-3.17.0
+collecting ... collected 4 items
+
+task4/test_task4.py::test_favorable_scenario PASSED                      [ 25%]
+task4/test_task4.py::test_security_delay PASSED                          [ 50%]
+task4/test_task4.py::test_integration_with_transition PASSED             [ 75%]
+task4/test_task4.py::test_transition_reject_non_positive PASSED          [100%]
+
+============================== 4 passed in 0.01s ===============================

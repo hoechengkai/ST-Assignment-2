@@ -212,8 +212,55 @@ def board_passenger(
     return "denied"
 
 
-def transition() -> float:
-    return 0.
+def transition(
+        distance_m: float,
+        walking_speed_m_per_min: float,
+        terminal_change: bool,
+        reduced_mobility: bool,
+        shopping: bool,
+        eating: bool,
+) -> float:
+    """
+    Estimate how long it takes for a passenger to get from the security
+    checkpoint to the departure gate.
+
+    The base time is the walking time (distance divided by walking
+    speed). Fixed extra times are then added for each condition that
+    applies: changing terminal (+10 min), reduced mobility (+10 min),
+    shopping (+20 min) and eating (+30 min).
+
+    :param distance_m: Float, walking distance from the security
+        checkpoint to the gate in meters.
+    :param walking_speed_m_per_min: Float, the passengers walking speed
+        in meters per minute. If 0, the function raises a value error.
+    :param terminal_change: Boolean, True if the passenger must change
+        terminal to reach the gate.
+    :param reduced_mobility: Boolean, True if the passenger has reduced
+        mobility and needs extra time.
+    :param shopping: Boolean, True if the passenger stops to shop on the
+        way to the gate.
+    :param eating: Boolean, True if the passenger stops to eat on the
+        way to the gate.
+
+    :return: Float, estimated transition time in minutes.
+    """
+
+    time_spent = 0.0
+    if walking_speed_m_per_min > 0.0:
+        time_spent = distance_m/walking_speed_m_per_min
+    else:
+        raise ValueError("walking speed must be positive")
+    
+    if terminal_change:
+        time_spent += 10.0
+    if reduced_mobility:
+        time_spent += 10.0
+    if shopping:
+        time_spent += 20.0
+    if eating:
+        time_spent += 30.0
+
+    return time_spent
 
 
 if __name__ == '__main__':
