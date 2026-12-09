@@ -3,7 +3,7 @@
 ## Group Members
 
 - Cheng Kai
-- Member 2
+- Vidar Pellving
 - Member 3
 
 ## Setup
