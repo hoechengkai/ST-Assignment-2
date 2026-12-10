@@ -4,7 +4,7 @@
 
 - Cheng Kai
 - Vidar Pellving
-- Member 3
+- Ang Ke Jin
 
 ## Setup
 
